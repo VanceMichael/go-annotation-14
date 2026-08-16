@@ -69,6 +69,9 @@ func Validate(c model.Claim) error {
 	if missing := missingItems(c); len(missing) > 0 {
 		verr = &ValidationError{ClaimID: c.ID, Missing: missing}
 	}
+	if verr == nil {
+		return nil
+	}
 	return verr
 }
 
